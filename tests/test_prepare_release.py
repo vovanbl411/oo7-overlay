@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import prepare_release as prepare
-from overlay_policy import OverlayPolicyError
+from overlay_policy import OverlayPolicyError, overlay_state
 from release_handoff import CRATES, MANIFEST, archive_integrity, ebuild, git, template_logic
 from test_overlay_policy import create_overlay
 
@@ -44,7 +44,7 @@ def crate_block(names):
 
 def copy_overlay(root, versions=(PREVIOUS, CURRENT)):
     create_overlay(root, versions)
-    template = (Path(__file__).parents[1] / ebuild("0.7.3")).read_text()
+    template = overlay_state(Path(__file__).parents[1]).current.path.read_text()
     for version in versions:
         names = {SHARED, OLD} if version == CURRENT else {SHARED}
         (root / ebuild(version)).write_text(CRATES.sub(crate_block(names), template))
