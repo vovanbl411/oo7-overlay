@@ -2,11 +2,17 @@
 
 [Русский](README.md)
 
-Gentoo overlay for `app-crypt/oo7` 0.7.3 (`~amd64`). It always installs `oo7-daemon`, `oo7-daemon-login`, and `oo7-cli`. It uses upstream's native Rust crypto backend; upstream KWallet import support does not initiate a migration. Git/Cargo credential helpers and OpenRC integration are not packaged.
+Gentoo overlay for `app-crypt/oo7` (`~amd64`). It always installs `oo7-daemon`, `oo7-daemon-login`, and `oo7-cli`. It uses upstream's native Rust crypto backend; upstream KWallet import support does not initiate a migration. Git/Cargo credential helpers and OpenRC integration are not packaged.
+
+<!-- oo7-versions:start -->
+| Package | Purpose |
+| --- | --- |
+| `app-crypt/oo7-0.7.3` | Current stable release |
+<!-- oo7-versions:end -->
 
 ## Setup and installation
 
-For acceptance testing in a separate Gentoo environment only: register the local checkout in `repos.conf` with `[oo7-overlay]`, `location = /path/to/oo7-overlay`, and `masters = gentoo`. Accept `~amd64` for `=app-crypt/oo7-0.7.3::oo7-overlay`. `emerge --pretend --verbose =app-crypt/oo7-0.7.3::oo7-overlay` shows the plan without installing. In the test environment, `emerge --ask =app-crypt/oo7-0.7.3::oo7-overlay` installs the package after confirmation.
+For acceptance testing in a separate Gentoo environment only: register the local checkout in `repos.conf` with `[oo7-overlay]`, `location = /path/to/oo7-overlay`, and `masters = gentoo`. Accept `~amd64` for `=app-crypt/oo7-X.Y.Z::oo7-overlay`. Replace `X.Y.Z` with the selected version. `emerge --pretend --verbose =app-crypt/oo7-X.Y.Z::oo7-overlay` shows the plan without installing. In the test environment, `emerge --ask =app-crypt/oo7-X.Y.Z::oo7-overlay` installs the package after confirmation.
 
 | USE | Effect |
 | --- | --- |
@@ -21,6 +27,6 @@ The package does not switch ownership of `org.freedesktop.secrets`, add a D-Bus 
 
 ## Maintenance
 
-Releases are updated manually under [Gentoo Overlay Standard v0.5](https://github.com/vovanbl411/gentoo-overlay-standard/blob/5a471980b05a351bf57b7b60e6ebf0b2a8aa46c8/STANDARD.md). Initially the overlay retains one release. For an update, choose an official stable tag, record the commit SHA, verify the archive, and extract exact crate versions from the original `Cargo.lock` using `pycargoebuild` or by reading the lockfile directly. Do not change the lockfile. Verify the crates' SHA-256 hashes against the lockfile, refresh the Manifest using `pkgdev manifest`, and run the [checks](docs/CI_AND_SECURITY.en.md). If a source or checksum differs, stop and use the previously verified ebuild and Manifest; do not overwrite hashes to bypass the failure.
+Release automation follows [Gentoo Overlay Standard v0.5](https://github.com/vovanbl411/gentoo-overlay-standard/blob/5a471980b05a351bf57b7b60e6ebf0b2a8aa46c8/STANDARD.md). Only official stable `X.Y.Z` releases are tracked and up to two accepted versions are retained. Individual crates.io distfiles are verified against the unchanged upstream `Cargo.lock`. Discover → Prepare → Publish opens a Draft PR; the owner accepts and merges it. See [runs and recovery](docs/AUTOMATION.en.md) and [validation](docs/CI_AND_SECURITY.en.md).
 
 [Stage 2 results](CHECKPOINT.md).
