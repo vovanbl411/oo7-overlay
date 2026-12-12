@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<use>
+		<flag name="portal">Build the oo7 backend for the XDG Secret portal (requires systemd)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">linux-credentials/oo7</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -1,0 +1,24 @@
+---
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  policy:
+    name: Gentoo metadata checks
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run pkgcheck
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pkgcore"
+          "$RUNNER_TEMP/pkgcore/bin/pip" install 'pkgcore==0.12.51' 'pkgcheck==0.10.49'
+          "$RUNNER_TEMP/pkgcore/bin/pmaint" sync --import-masters .
+          "$RUNNER_TEMP/pkgcore/bin/pkgcheck" scan --profile default/linux/amd64/23.0 --exit
