@@ -4,6 +4,8 @@
 
 ## CI
 
+F07 (Stage 07): keep the repeated unit tests in Prepare until the required CI check is verified to run and block merging on failure or a missing result for automation PRs.
+
 [CI](../.github/workflows/ci.yml) runs on PRs into `main` and pushes to `main`. Require the **Gentoo metadata checks** job: it checks overlay policy, runs Python unit tests, syncs the Gentoo master and runs pkgcheck. **Prepare** additionally validates the final candidate and runs isolated `emerge --pretend` for both candidate and fallback with `-pam -portal -systemd -test -debug` and `pam portal systemd test -debug`. CI and resolver success do not establish build or runtime success.
 
 ## Permissions and acceptance

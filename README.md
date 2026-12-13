@@ -92,7 +92,7 @@ emerge --ask --oneshot '=app-crypt/oo7-<version>::oo7-overlay'
 
 ## Проверки и сопровождение
 
-Оверлей следует [Gentoo Overlay Standard v0.5](https://github.com/vovanbl411/gentoo-overlay-standard/blob/5a471980b05a351bf57b7b60e6ebf0b2a8aa46c8/STANDARD.md). Discover → Prepare → Publish открывает Draft PR для официального стабильного релиза, но не сливает его. Отдельные distfiles с crates.io сверяются с неизменённым upstream `Cargo.lock`.
+Оверлей следует [Gentoo Overlay Standard v0.6](https://github.com/vovanbl411/gentoo-overlay-standard/blob/6873ecfe3765c95a1d258d8f0f32f8048b2b50b2/STANDARD.md). Discover → Prepare → Publish открывает Draft PR для официального стабильного релиза, но не сливает его. Отдельные distfiles с crates.io сверяются с неизменённым upstream `Cargo.lock`.
 
 - [Автоматизация](docs/AUTOMATION.md)
 - [CI и безопасность](docs/CI_AND_SECURITY.md)

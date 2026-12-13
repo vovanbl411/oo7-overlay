@@ -55,7 +55,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Run unit tests
+      - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Install pinned release tools
         if: ${{ !inputs.dry_run }}
