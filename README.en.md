@@ -92,7 +92,7 @@ Rollback depends on the ebuild, distfiles and compatible dependencies. It change
 
 ## Checks and maintenance
 
-The overlay follows [Gentoo Overlay Standard v0.5](https://github.com/vovanbl411/gentoo-overlay-standard/blob/5a471980b05a351bf57b7b60e6ebf0b2a8aa46c8/STANDARD.md). Discover → Prepare → Publish opens a Draft PR for an official stable release without merging it. Individual crates.io distfiles are verified against upstream's unchanged `Cargo.lock`.
+The overlay follows [Gentoo Overlay Standard v0.6](https://github.com/vovanbl411/gentoo-overlay-standard/blob/6873ecfe3765c95a1d258d8f0f32f8048b2b50b2/STANDARD.md). Discover → Prepare → Publish opens a Draft PR for an official stable release without merging it. Individual crates.io distfiles are verified against upstream's unchanged `Cargo.lock`.
 
 - [Automation](docs/AUTOMATION.en.md)
 - [CI and security](docs/CI_AND_SECURITY.en.md)
